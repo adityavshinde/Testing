@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Registration - Security Testing Project</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>User Registration</h1>
+        </div>
+
+        <div class="info-panel">
+            <h3>Validation Rules:</h3>
+            <ul>
+                <li><strong>Username:</strong> 5-15 alphanumeric characters</li>
+                <li><strong>Email:</strong> Valid email format</li>
+                <li><strong>Password:</strong> Min 8 chars, 1 uppercase, 1 number, 1 special char</li>
+                <li><strong>Age:</strong> Between 18-100 years</li>
+                <li><strong>Phone:</strong> Exactly 10 digits</li>
+            </ul>
+        </div>
+
+        <form id="registrationForm" novalidate>
+            <div class="form-group">
+                <label for="username">
+                    Username <span class="required">*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    required
+                    minlength="5"
+                    maxlength="15"
+                    pattern="^[a-zA-Z0-9]{5,15}$"
+                    placeholder="Enter username (5-15 characters)"
+                    autocomplete="off"
+                >
+                <span class="error-message" id="username-error"></span>
+                <span class="success-indicator" id="username-success"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">
+                    Email Address <span class="required">*</span>
+                </label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    required
+                    placeholder="Enter your email"
+                    autocomplete="off"
+                >
+                <span class="error-message" id="email-error"></span>
+                <span class="success-indicator" id="email-success"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">
+                    Password <span class="required">*</span>
+                </label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    required
+                    minlength="8"
+                    placeholder="Enter password"
+                    autocomplete="new-password"
+                >
+                <div class="password-strength" id="password-strength">
+                    <div class="strength-meter">
+                        <div class="strength-meter-fill" id="strength-meter-fill"></div>
+                    </div>
+                    <span class="strength-text" id="strength-text">Password strength: None</span>
+                </div>
+                <span class="error-message" id="password-error"></span>
+                <span class="success-indicator" id="password-success"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">
+                    Confirm Password <span class="required">*</span>
+                </label>
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    name="confirmPassword" 
+                    required
+                    placeholder="Re-enter password"
+                    autocomplete="new-password"
+                >
+                <span class="error-message" id="confirmPassword-error"></span>
+                <span class="success-indicator" id="confirmPassword-success"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="age">
+                    Age <span class="required">*</span>
+                </label>
+                <input 
+                    type="number" 
+                    id="age" 
+                    name="age" 
+                    required
+                    min="18"
+                    max="100"
+                    placeholder="Enter your age (18-100)"
+                >
+                <span class="error-message" id="age-error"></span>
+                <span class="success-indicator" id="age-success"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">
+                    Phone Number <span class="required">*</span>
+                </label>
+                <input 
+                    type="tel" 
+                    id="phone" 
+                    name="phone" 
+                    required
+                    pattern="^[0-9]{10}$"
+                    maxlength="10"
+                    placeholder="Enter 10-digit phone number"
+                    autocomplete="tel"
+                >
+                <span class="error-message" id="phone-error"></span>
+                <span class="success-indicator" id="phone-success"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="country">
+                    Country <span class="required">*</span>
+                </label>
+                <select id="country" name="country" required>
+                    <option value="">Select your country</option>
+                    <option value="IN">India</option>
+                    <option value="US">United States</option>
+                    <option value="UK">United Kingdom</option>
+                    <option value="CA">Canada</option>
+                    <option value="AU">Australia</option>
+                    <option value="DE">Germany</option>
+                    <option value="FR">France</option>
+                    <option value="JP">Japan</option>
+                    <option value="CN">China</option>
+                    <option value="BR">Brazil</option>
+                </select>
+                <span class="error-message" id="country-error"></span>
+                <span class="success-indicator" id="country-success"></span>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    Gender <span class="required">*</span>
+                </label>
+                <div class="radio-group">
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="male" required>
+                        <span>Male</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="female" required>
+                        <span>Female</span>
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="gender" value="other" required>
+                        <span>Other</span>
+                    </label>
+                </div>
+                <span class="error-message" id="gender-error"></span>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input 
+                        type="checkbox" 
+                        id="terms" 
+                        name="terms" 
+                        required
+                    >
+                    <span>I agree to the <a href="#" id="termsLink">Terms and Conditions</a> <span class="required">*</span></span>
+                </label>
+                <span class="error-message" id="terms-error"></span>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <label class="checkbox-label">
+                    <input 
+                        type="checkbox" 
+                        id="newsletter" 
+                        name="newsletter"
+                    >
+                    <span>Subscribe to newsletter (optional)</span>
+                </label>
+            </div>
+
+            <div class="form-group">
+                <button 
+                    type="submit" 
+                    id="submitBtn" 
+                    class="submit-btn" 
+                    disabled
+                >
+                    Register
+                </button>
+            </div>
+
+            <div class="form-status" id="formStatus"></div>
+        </form>
+
+        <div id="successModal" class="modal">
+            <div class="modal-content">
+                <h2>Registration Successful!</h2>
+                <p>Your account has been created successfully.</p>
+                <button onclick="closeModal()" class="modal-btn">Close</button>
+            </div>
+        </div>
+
+        <div id="termsModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeTermsModal()">&times;</span>
+                <h2>Terms and Conditions</h2>
+                <div class="terms-content">
+                    <h3>1. Acceptance of Terms</h3>
+                    <p>By registering on this platform, you agree to be bound by these terms and conditions.</p>
+                    <h3>2. User Responsibilities</h3>
+                    <p>Users are responsible for maintaining the confidentiality of their account credentials.</p>
+                    <h3>3. Data Usage</h3>
+                    <p>This is a testing platform. No real data should be submitted. All data is for educational purposes only.</p>
+                    <h3>4. Privacy</h3>
+                    <p>We respect your privacy. This is a demonstration project and data is not stored permanently.</p>
+                    <h3>5. Security Testing</h3>
+                    <p>This application is designed for security testing and bypass testing demonstrations.</p>
+                </div>
+                <button onclick="acceptTerms()" class="modal-btn">Accept</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="validation.js"></script>
+    <script src="form-handler.js"></script>
+</body>
+</html>
